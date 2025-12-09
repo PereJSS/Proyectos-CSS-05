@@ -25,7 +25,6 @@ form {
   border: 2px solid vars.$grey-bg;
 }
 
-// Desktop breakpoint - Efectos avanzados
 @include mixins.breakpoint('desktop') {
   input, textarea {
     padding: 1rem 1.5rem;

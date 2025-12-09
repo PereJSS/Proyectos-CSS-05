@@ -143,7 +143,6 @@
   }
 }
 
-// Desktop breakpoint - Layout centrado y limpio
 @include mixins.breakpoint('desktop') {
   .contact-main {
     margin: 6rem auto;

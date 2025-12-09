@@ -59,7 +59,6 @@
     }
   }
 
-// Desktop breakpoint
 @include mixins.breakpoint('desktop') {
   .quienes {
     h2::before {

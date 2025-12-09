@@ -284,7 +284,6 @@
   }
 }
 
-// Desktop breakpoint - Efectos técnicos avanzados
 @include mixins.breakpoint('desktop') {
   body .hero {
     padding: 8rem 6rem;

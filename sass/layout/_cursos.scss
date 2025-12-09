@@ -113,7 +113,6 @@
   }
 }
 
-// Desktop breakpoint - Efectos técnicos limpios
 @include mixins.breakpoint('desktop') {
   .cursos {
     grid-template-columns: repeat(2, 1fr);
@@ -159,7 +158,6 @@
           border-radius: 12px 12px 0 0;
         }
 
-        // Overlay gradiente sutil desde abajo
         &::after {
           content: '';
           position: absolute;
@@ -173,7 +171,6 @@
         }
       }
 
-      // Contenido del curso
       h3, p {
         padding: 0 1.5rem;
         position: relative;
@@ -190,7 +187,6 @@
         margin-bottom: 1.5rem;
       }
 
-      // Botón siempre visible pero con efecto hover
       ul {
         padding: 0 1.5rem 1.5rem;
         margin: 0;
@@ -210,7 +206,6 @@
         }
       }
 
-      // Estados hover - efectos sutiles
       &:hover {
         figure {
           img {
@@ -236,7 +231,6 @@
       }
     }
 
-    // Ajustar el ::after para desktop
     &::after {
       bottom: -6rem;
       width: 224%;

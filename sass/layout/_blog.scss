@@ -66,7 +66,6 @@
 
 }
 
-// Desktop breakpoint - Layout avanzado para blog
 @include mixins.breakpoint('desktop') {
   .blog {
     padding: 8rem 6rem;

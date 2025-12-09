@@ -1,7 +1,6 @@
 @use "../abstracts/variables" as vars;
 @use "../abstracts/mixins" as mixins;
 
-// Estilos básicos y claros para aviso legal
 .aviso-legal-main {
   padding: 2rem 1rem;
   max-width: 800px;
@@ -49,7 +48,7 @@
       }
     }
   }
-}// Tablet styles - Layout más espacioso
+}
 @include mixins.breakpoint('tablet') {
   .aviso-legal-main {
     padding: 3rem 2rem;
@@ -86,7 +85,6 @@
   }
 }
 
-// Desktop breakpoint - Layout profesional avanzado
 @include mixins.breakpoint('desktop') {
   .aviso-legal-main {
     padding: 6rem 4rem;

@@ -170,24 +170,23 @@
   }
 }
 
-// Desktop breakpoint - Efectos técnicos avanzados
 @include mixins.breakpoint('desktop') {
   .main-header {
     padding: 2rem 4rem;
-    
+
     .logo {
       transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      
+
       &:hover {
         transform: scale(1.05);
       }
     }
-    
+
     nav .nav-links {
       a {
         position: relative;
         transition: color 0.3s ease;
-        
+
         &::after {
           content: '';
           position: absolute;
@@ -198,7 +197,7 @@
           background: vars.$green-bg;
           transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        
+
         &:hover {
           &::after {
             width: 100%;

@@ -108,7 +108,6 @@
   }
 }
 
-// Desktop breakpoint - Layout avanzado
 @include mixins.breakpoint('desktop') {
   .registro-main {
     margin: 6rem 4rem;

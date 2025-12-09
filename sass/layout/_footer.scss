@@ -28,7 +28,6 @@
     }
   }
 
-// Desktop breakpoint - Layout avanzado
 @include mixins.breakpoint('desktop') {
   .home-footer {
     margin-left: -48px;

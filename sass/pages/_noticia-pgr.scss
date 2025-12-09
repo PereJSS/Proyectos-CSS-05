@@ -1,7 +1,6 @@
 @use "../abstracts/variables" as vars;
 @use "../abstracts/mixins" as mixins;
 
-// Estilos mobile-first para la noticia de programación
 main {
   padding: 2rem 1rem;
   max-width: 1200px;
@@ -80,7 +79,6 @@ main {
   }
 }
 
-// Tablet styles
 @include mixins.breakpoint('tablet') {
   main {
     padding: 3rem 2rem;
@@ -97,7 +95,6 @@ main {
   }
 }
 
-// Desktop breakpoint - Layout avanzado
 @include mixins.breakpoint('desktop') {
   main {
     padding: 6rem 4rem;

@@ -1,7 +1,6 @@
 @use "../abstracts/variables" as vars;
 @use "../abstracts/mixins" as mixins;
 
-// Estilos principales para la página del curso de desarrollo web
 .hero {
   padding: 4rem 2rem 6rem;
   max-width: 1200px;
@@ -59,7 +58,6 @@
   }
 }
 
-// Estilos para el contenido del curso
 .course-content {
   background: vars.$dark-charcoal-soft;
   border-radius: 12px;
@@ -99,7 +97,6 @@
   }
 }
 
-// Estilos para información adicional del curso
 .course-info {
   display: grid;
   gap: 2rem;
@@ -131,7 +128,6 @@
   }
 }
 
-// Botón de inscripción
 .btn-secondary {
   @include mixins.btn-secondary;
   display: inline-block;
@@ -141,7 +137,6 @@
   text-decoration: none;
 }
 
-// Responsive design
 @include mixins.breakpoint('tablet') {
   .hero {
     padding: 3rem 1.5rem 4rem;
@@ -164,7 +159,6 @@
   }
 }
 
-// Desktop breakpoint - Layout avanzado
 @include mixins.breakpoint('desktop') {
   body .hero {
     padding: 8rem 6rem 10rem;

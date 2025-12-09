@@ -1,7 +1,6 @@
 @use '../abstracts/variables' as vars;
 @use '../abstracts/mixins' as mixins;
 
-// Estilos principales para la página quienes somos
 .quienes-main {
   min-height: 100vh;
 }
@@ -115,13 +114,11 @@
     }
   }
 
-  // Eliminar el figure grid anterior
   figure {
     display: none;
   }
 }
 
-// Responsive design
 @include mixins.breakpoint('tablet') {
   .hero-quienes {
     padding: 3rem 1.5rem 4rem;
@@ -194,7 +191,6 @@
   }
 }
 
-// Desktop breakpoint - Layout avanzado
 @include mixins.breakpoint('desktop') {
   .quienes-main {
     min-height: 90vh;
