@@ -95,6 +95,7 @@
   text-align: center;
   margin-bottom: 4rem;
   position: relative;
+  padding: 0 1rem;
 
   &::after {
     content: '';
@@ -128,6 +129,7 @@
   text-align: center;
   gap: 2rem;
   margin-bottom: 4rem;
+  padding: 0 1rem;
 
   article {
     width: 100%;
@@ -137,9 +139,19 @@
     border-radius: 10px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease;
+    box-sizing: border-box;
+
     &:hover {
       transform: translateY(-5px);
       transition: transform 0.3s ease;
+    }
+
+    figure {
+      img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
     }
 
     ul{
