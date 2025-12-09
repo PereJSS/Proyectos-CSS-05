@@ -1,0 +1,239 @@
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mixins;
+
+// Estilos principales para la página del curso de desarrollo web
+.hero {
+  padding: 4rem 2rem 6rem;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  h1 {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-family: vars.$tittle-font;
+    font-size: 2.5rem;
+    color: vars.$white-color;
+  }
+
+  figure {
+    text-align: center;
+    margin: 3rem 0 4rem;
+
+    img {
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+      max-width: 100%;
+      height: auto;
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+    }
+  }
+
+  h2 {
+    font-family: vars.$subtittle-font;
+    font-size: 1.8rem;
+    color: vars.$purple-soft;
+    margin: 3rem 0 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid vars.$purple-bg;
+    position: relative;
+
+    &::before {
+      content: '→';
+      color: vars.$green-bg;
+      font-size: 1.5rem;
+      margin-right: 0.5rem;
+    }
+  }
+
+  p {
+    font-family: vars.$body-font;
+    color: vars.$body-font-color;
+    line-height: 1.7;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    text-align: justify;
+  }
+}
+
+// Estilos para el contenido del curso
+.course-content {
+  background: vars.$dark-charcoal-soft;
+  border-radius: 12px;
+  padding: 2rem;
+  margin: 2rem 0 3rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border: 1px solid vars.$grey-bg;
+
+  li {
+    font-family: vars.$body-font;
+    color: vars.$body-font-color;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.5rem;
+    background: rgba(191, 0, 255, 0.1);
+    border-radius: 8px;
+    border-left: 4px solid vars.$purple-bg;
+    transition: all 0.3s ease;
+    position: relative;
+
+    &::before {
+      content: '✓';
+      color: vars.$green-bg;
+      font-weight: bold;
+      margin-right: 1rem;
+      font-size: 1.2rem;
+    }
+
+    &:hover {
+      background: rgba(191, 0, 255, 0.2);
+      transform: translateX(5px);
+      box-shadow: 0 5px 15px rgba(191, 0, 255, 0.3);
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Estilos para información adicional del curso
+.course-info {
+  display: grid;
+  gap: 2rem;
+  margin: 3rem 0;
+
+  .info-card {
+    background: vars.$grey-bg;
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid vars.$purple-bg;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: vars.$dark-charcoal-soft;
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(191, 0, 255, 0.2);
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: bold;
+      color: vars.$green-bg;
+      margin: 1rem 0;
+    }
+  }
+}
+
+// Botón de inscripción
+.btn-secondary {
+  @include mixins.btn-secondary;
+  display: inline-block;
+  margin: 3rem 0;
+  font-size: 1.1rem;
+  padding: 1rem 2rem;
+  text-decoration: none;
+}
+
+// Responsive design
+@include mixins.breakpoint('tablet') {
+  .hero {
+    padding: 3rem 1.5rem 4rem;
+
+    figure {
+      img {
+        width: auto;
+        max-width: 800px !important;
+        min-width: 550px;
+      }
+    }
+  }
+
+  .course-info {
+    grid-template-columns: 1fr;
+  }
+
+  .info-card {
+    padding: 1.5rem;
+  }
+}
+
+// Desktop breakpoint - Layout avanzado
+@include mixins.breakpoint('desktop') {
+  body .hero {
+    padding: 8rem 6rem 10rem;
+    max-width: 1800px;
+
+    h1 {
+      font-size: 3.2rem;
+      margin-bottom: 5rem;
+    }
+
+    figure {
+      margin: 6rem auto 7rem;
+      max-width: 1000px;
+
+      img {
+        width: auto !important;
+        max-width: 900px !important;
+        min-width: 900px !important;
+        height: auto !important;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover {
+          transform: translateY(-10px) scale(1.02);
+          box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+      }
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin: 5rem auto 2.5rem;
+      max-width: 1000px;
+      text-align: left;
+
+      &::before {
+        font-size: 2rem;
+        display: inline-block;
+        transform: rotate(-45deg);
+        margin-right: 1rem;
+      }
+    }
+
+    p {
+      font-size: 1.3rem;
+      max-width: 1000px;
+      margin: 0 auto 3rem;
+      padding: 0 2rem;
+      text-align: center;
+    }
+  }
+
+  .course-content {
+    padding: 4rem;
+    margin: 4rem auto 5rem;
+    max-width: 1100px;
+
+    li {
+      padding: 1.5rem 2rem;
+      font-size: 1.1rem;
+
+      &:hover {
+        transform: translateX(10px) scale(1.02);
+      }
+    }
+  }
+
+  .btn-secondary {
+    font-size: 1.2rem;
+    padding: 1.2rem 2.5rem;
+    margin: 4rem auto;
+  }
+}

@@ -1,0 +1,66 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+h1 {
+  font-family: vars.$tittle-font;
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: vars.$white-color;
+  letter-spacing: 0.5px;
+  span {
+
+    text-decoration: none;
+    background: linear-gradient(to right, vars.$purple-bg, vars.$green-bg);
+    background-size: 100% 4px;
+    background-repeat: no-repeat;
+    background-position:  calc(100% + 5px) bottom ;
+  }
+}
+
+h2 {
+  font-family: vars.$tittle-font;
+  font-size: 2rem;
+  font-weight: 600;
+  color: vars.$white-color;
+}
+
+h3 {
+  font-family: vars.$subtittle-font;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: vars.$white-color;
+}
+h4 {
+  font-family: vars.$subtittle-font;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: vars.$white-color;
+}
+p, body {
+  font-family: vars.$body-font;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: vars.$body-font-color;
+}
+
+@include mixins.breakpoint('tablet') {
+  h1 {
+    font-size: 2.8rem;
+  }
+
+  h2 {
+    font-size: 2.4rem;
+  }
+
+  h3 {
+    font-size: 2rem;
+  }
+
+  h4 {
+    font-size: 1.4rem;
+  }
+
+  p, body {
+    font-size: 1.1rem;
+  }
+}

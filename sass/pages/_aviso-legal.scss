@@ -1,0 +1,168 @@
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mixins;
+
+// Estilos básicos y claros para aviso legal
+.aviso-legal-main {
+  padding: 2rem 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+
+  .aviso-legal-content {
+    .aviso-legal-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: vars.$white-color;
+      border-bottom: 2px solid vars.$purple-bg;
+      padding-bottom: 1rem;
+    }
+
+    .aviso-legal-heading {
+      margin: 2rem 0 1rem;
+      color: vars.$purple-soft;
+      border-left: 4px solid vars.$purple-bg;
+      padding-left: 1rem;
+    }
+
+    .aviso-legal-text {
+      margin-bottom: 1.5rem;
+      color: vars.$body-font-color;
+      text-align: justify;
+    }
+
+    .aviso-legal-list {
+      margin: 1rem 0 2rem;
+      padding-left: 2rem;
+
+      li {
+        margin-bottom: 0.8rem;
+        color: vars.$body-font-color;
+        position: relative;
+
+        &::before {
+          content: "•";
+          color: vars.$purple-bg;
+          font-weight: bold;
+          position: absolute;
+          left: -1rem;
+        }
+      }
+    }
+  }
+}// Tablet styles - Layout más espacioso
+@include mixins.breakpoint('tablet') {
+  .aviso-legal-main {
+    padding: 3rem 2rem;
+
+    .aviso-legal-content {
+      .aviso-legal-title {
+        margin-bottom: 3rem;
+        padding-bottom: 1.5rem;
+      }
+
+      .aviso-legal-heading {
+        margin: 3rem 0 1.5rem;
+        padding-left: 1.5rem;
+      }
+
+      .aviso-legal-text {
+        margin-bottom: 2rem;
+        max-width: 700px;
+      }
+
+      .aviso-legal-list {
+        margin: 1.5rem 0 2.5rem;
+        padding-left: 3rem;
+
+        li {
+          margin-bottom: 1rem;
+
+          &::before {
+            left: -1.5rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Desktop breakpoint - Layout profesional avanzado
+@include mixins.breakpoint('desktop') {
+  .aviso-legal-main {
+    padding: 6rem 4rem;
+    max-width: 1000px;
+
+    .aviso-legal-content {
+      .aviso-legal-title {
+        font-size: 3rem;
+        margin-bottom: 4rem;
+        padding-bottom: 2rem;
+        position: relative;
+
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 150px;
+          height: 4px;
+          background: linear-gradient(45deg, vars.$purple-bg, vars.$green-bg);
+          border-radius: 2px;
+        }
+      }
+
+      .aviso-legal-heading {
+        font-size: 1.8rem;
+        margin: 4rem 0 2rem;
+        padding-left: 2rem;
+        transition: all 0.3s ease;
+
+        &:hover {
+          transform: translateX(10px);
+          color: vars.$white-color;
+        }
+      }
+
+      .aviso-legal-text {
+        font-size: 1.1rem;
+        margin-bottom: 2.5rem;
+        max-width: 800px;
+        line-height: 1.8;
+        padding: 1rem 2rem;
+        background: rgba(139, 69, 255, 0.05);
+        border-radius: 8px;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: rgba(139, 69, 255, 0.1);
+          transform: translateX(5px);
+        }
+      }
+
+      .aviso-legal-list {
+        margin: 2rem 0 3rem;
+        padding-left: 4rem;
+
+        li {
+          font-size: 1.1rem;
+          margin-bottom: 1.2rem;
+          padding: 0.5rem 1rem;
+          background: rgba(44, 255, 5, 0.05);
+          border-radius: 5px;
+          transition: all 0.3s ease;
+
+          &:hover {
+            background: rgba(44, 255, 5, 0.1);
+            transform: translateX(10px) scale(1.02);
+          }
+
+          &::before {
+            left: -2rem;
+            font-size: 1.3rem;
+          }
+        }
+      }
+    }
+  }
+}

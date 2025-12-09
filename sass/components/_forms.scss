@@ -1,0 +1,115 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+.form-group {
+  margin-bottom: 2rem;
+  position: relative;
+
+  label {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: vars.$body-font;
+    transition: 0.3s ease;
+
+    &:hover {
+      transform: translateY(-10px);
+    }
+
+    &.error {
+      border: 2px solid #e74c3c !important;
+      box-shadow: 0 0 5px rgba(231, 76, 60, 0.3);
+
+      &:focus {
+        outline: none;
+        box-shadow: 0 0 8px rgba(231, 76, 60, 0.5);
+      }
+    }
+  }
+
+  input[type="file"] {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    background-color: transparent;
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    &:hover {
+      border-color: #ccc;
+      transform: translateY(-10px);
+    }
+
+    &:focus {
+      border-color: vars.$purple-bg;
+      outline: none;
+      box-shadow: 0 0 5px rgba(vars.$purple-bg, 0.3);
+    }
+
+    &::file-selector-button {
+      padding: 0.5rem 1rem;
+      border: none;
+      background-color: vars.$purple-bg;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-right: 1rem;
+      font-family: vars.$body-font;
+
+      &:hover {
+        background-color: vars.$purple-soft;
+      }
+    }
+
+    &::-webkit-file-upload-button {
+      display: none;
+    }
+
+    &::before {
+      content: 'Elegir archivo';
+      display: inline-block;
+      background: vars.$purple-bg;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      margin-right: 1rem;
+      cursor: pointer;
+      font-family: vars.$body-font;
+
+      &:hover {
+        background: vars.$purple-soft;
+      }
+    }
+
+    &::after {
+      content: attr(data-text);
+      color: vars.$body-font-color;
+      font-family: vars.$body-font;
+    }
+  }
+
+  .error-message {
+    color: #e74c3c;
+    font-size: 0.75rem;
+    font-weight: 500;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 4px;
+    display: none;
+    font-family: vars.$body-font;
+    white-space: nowrap;
+
+    &.show {
+      display: block;
+    }
+  }
+}

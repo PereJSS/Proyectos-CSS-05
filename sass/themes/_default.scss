@@ -1,0 +1,36 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+
+body {
+    overflow-x: hidden;
+    margin-left: 16px;
+    margin-right: 16px;
+    background: vars.$bg-color;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+
+    img{
+      border-radius: 5px;
+    }
+}
+
+
+
+
+ul{
+    list-style: none;
+}
+
+main {
+    flex: 1;
+}
+
+@include mixins.breakpoint('tablet') {
+    body {
+        margin-left: 32px;
+        margin-right: 32px;
+    }
+}

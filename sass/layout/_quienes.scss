@@ -1,0 +1,74 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+.quienes-somos {
+  text-align: center;
+  margin-bottom: 4rem;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: vars.$purple-bg;
+    margin: 5.5rem 0 4rem 0;
+  }
+
+  h2 {
+    margin-bottom: 2rem;
+    position: relative;
+
+    &::before {
+      content: '';
+      background-image: url('../img/cpu.svg');
+      background-size: 50px;
+      background-repeat: no-repeat;
+      width: 50px;
+      height: 50px;
+      background-position: center right;
+      position: absolute;
+      top: -50px;
+      right: 81%;
+      opacity: 0.5;
+      display: block;
+    }
+
+  }
+  p {
+    margin-bottom: 2.2rem;
+  }
+
+  .quienes-nav {
+
+    ul{
+      list-style: none;
+
+    }
+}
+
+}
+
+@include mixins.breakpoint('tablet') {
+  .quienes-somos {
+    padding: 0 16px;
+
+    h2::before {
+      right: 90%;
+    }
+
+    }
+  }
+
+// Desktop breakpoint
+@include mixins.breakpoint('desktop') {
+  .quienes {
+    h2::before {
+      transform: rotate(-15deg);
+      width: 60px;
+      height: 60px;
+      background-size: 60px;
+      top: -60px;
+    }
+  }
+}
+

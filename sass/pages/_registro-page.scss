@@ -1,0 +1,187 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+.registro-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 4rem 0;
+
+  .registro-hero {
+    .registro-title {
+      margin-bottom: 2rem;
+      text-align: center;
+
+      &::after {
+        content: '';
+        display: block;
+        background-image: url(../img/magnet.svg);
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 50px;
+        height: 50px;
+        margin: 1rem auto 0;
+        opacity: 0.6;
+      }
+    }
+  }
+}
+
+@include mixins.breakpoint('tablet') {
+  .registro-main {
+    margin: 3rem 2rem;
+    padding: 2rem;
+
+    .registro-hero {
+      max-width: 600px;
+
+      .registro-title {
+        margin-bottom: 3rem;
+
+        &::after {
+          width: 60px;
+          height: 60px;
+          margin: 1.5rem auto 0;
+        }
+      }
+    }    .registro-form {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: vars.$dark-charcoal-soft;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      border: 1px solid vars.$grey-bg;
+
+      .form-group {
+        margin-bottom: 2rem;
+        text-align: left;
+
+        label {
+          display: block;
+          margin-bottom: 0.8rem;
+          color: vars.$purple-soft;
+        }
+
+        input, textarea {
+          width: 100%;
+          padding: 1rem;
+          border-radius: 8px;
+          transition: all 0.3s ease;
+
+          &:focus {
+            box-shadow: 0 0 0 3px rgba(191, 0, 255, 0.2);
+            outline: none;
+          }
+
+          &::placeholder {
+            opacity: 0.7;
+          }
+        }        textarea {
+          resize: vertical;
+          min-height: 100px;
+        }
+
+        input[type="file"] {
+          background: vars.$grey-bg;
+          border: 1px solid white;
+          padding: 1.5rem;
+          text-align: center;
+
+          &:hover {
+            background: vars.$dark-charcoal-soft;
+            border-color: vars.$green-bg;
+          }
+        }
+      }
+
+      .form-btn {
+        margin-top: 2rem;
+        padding: 1rem 2rem;
+        width: auto;
+        min-width: 200px;
+      }
+    }
+  }
+}
+
+// Desktop breakpoint - Layout avanzado
+@include mixins.breakpoint('desktop') {
+  .registro-main {
+    margin: 6rem 4rem;
+    padding: 4rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+
+    .registro-hero {
+      max-width: 800px;
+      margin: 0 auto 4rem;
+
+      .registro-title {
+        font-size: 3rem;
+        margin-bottom: 4rem;
+
+        &::after {
+          width: 80px;
+          height: 80px;
+          margin: 2rem auto 0;
+        }
+      }
+    }
+
+    .registro-form {
+      max-width: 600px;
+      padding: 4rem;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, vars.$dark-charcoal-soft, rgba(44, 44, 44, 0.95));
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(44, 255, 5, 0.1), transparent);
+        transition: right 0.6s ease;
+      }
+
+      &:hover::before {
+        right: 100%;
+      }
+
+      .form-group {
+        position: relative;
+        z-index: 2;
+        margin-bottom: 2.5rem;
+
+        label {
+          font-size: 1.1rem;
+        }
+
+        input, textarea {
+          font-size: 1.1rem;
+          padding: 1.2rem;
+
+          &:focus {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(191, 0, 255, 0.5);
+          }
+        }
+      }
+
+      .form-btn {
+        position: relative;
+        z-index: 2;
+        font-size: 1.1rem;
+        padding: 1.2rem 2.5rem;
+        min-width: 220px;
+      }
+    }
+  }
+}

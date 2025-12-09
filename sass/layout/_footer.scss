@@ -1,0 +1,87 @@
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mixins;
+
+.home-footer {
+   text-align: center;
+
+   margin-left: -16px;
+   margin-right: -16px;
+    padding: 2rem 16px;
+    background-color: vars.$purple-soft;
+    border-radius: 15px 15px 0 0;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+
+    p {
+      margin-bottom: 1rem;
+      color: vars.$purple-bg;
+    }
+  }
+
+@include mixins.breakpoint('tablet') {
+    .home-footer {
+      margin-left: -32px;
+      margin-right: -32px;
+    }
+  }
+
+// Desktop breakpoint - Layout avanzado
+@include mixins.breakpoint('desktop') {
+  .home-footer {
+    margin-left: -48px;
+    margin-right: -48px;
+    padding: 3rem 48px;
+    background: linear-gradient(135deg, vars.$purple-soft, rgba(139, 69, 255, 0.9));
+    border-radius: 20px 20px 0 0;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(191, 0, 255, 0.1) 0%, transparent 70%);
+      animation: footerGlow 8s ease-in-out infinite;
+    }
+
+    p {
+      font-size: 1.2rem;
+      position: relative;
+      z-index: 2;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: vars.$white-color;
+      }
+    }
+
+    ul {
+      position: relative;
+      z-index: 2;
+
+      li {
+        .btn-secondary {
+          position: relative;
+          z-index: 3;
+          transition: all 0.3s ease;
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(191, 0, 255, 0.4);
+          }
+        }
+      }
+    }
+  }
+
+  @keyframes footerGlow {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(180deg); }
+  }
+}

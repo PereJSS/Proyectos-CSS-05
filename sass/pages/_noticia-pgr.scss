@@ -1,0 +1,150 @@
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mixins;
+
+// Estilos mobile-first para la noticia de programación
+main {
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .noticia-hero {
+    .noticia-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-family: vars.$tittle-font;
+      color: vars.$white-color;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: vars.$green-bg;
+        border-radius: 2px;
+      }
+    }
+
+    figure {
+      text-align: center;
+      margin: 2rem 0 3rem;
+
+      img {
+        width: 100%;
+        max-width: 460px;
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease;
+        border: 2px solid vars.$green-bg;
+
+        &:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 20px 40px rgba(44, 255, 5, 0.3);
+        }
+      }
+    }
+
+    p {
+      font-family: vars.$body-font;
+      color: vars.$body-font-color;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      text-align: justify;
+      position: relative;
+      padding-left: 1rem;
+      border-left: 3px solid vars.$green-bg;
+      background: rgba(44, 255, 5, 0.05);
+      padding: 1rem;
+      border-radius: 8px;
+
+      &:first-of-type {
+        margin-top: 1rem;
+      }
+
+      &:last-of-type {
+        background: vars.$dark-charcoal-soft;
+        border-left: 3px solid vars.$purple-bg;
+
+        &::before {
+          content: '🎩 ';
+          color: vars.$purple-soft;
+          font-size: 1.2rem;
+          margin-right: 0.5rem;
+        }
+      }
+    }
+  }
+}
+
+// Tablet styles
+@include mixins.breakpoint('tablet') {
+  main {
+    padding: 3rem 2rem;
+
+    section {
+      figure img {
+        max-width: 580px;
+      }
+
+      p {
+        padding: 1.5rem;
+      }
+    }
+  }
+}
+
+// Desktop breakpoint - Layout avanzado
+@include mixins.breakpoint('desktop') {
+  main {
+    padding: 6rem 4rem;
+    max-width: 1200px;
+
+    .noticia-hero {
+      .noticia-title {
+        font-size: 3rem;
+        margin-bottom: 3rem;
+
+        &::after {
+          width: 120px;
+          height: 4px;
+        }
+      }
+
+      figure {
+        margin: 4rem 0 5rem;
+
+        img {
+          width: auto;
+          max-width: 820px !important;
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);          &:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(44, 255, 5, 0.4);
+          }
+        }
+      }
+
+      p {
+        font-size: 1.2rem;
+        max-width: 900px;
+        margin: 0 auto 3rem;
+        padding: 2rem;
+
+        &:hover {
+          background: rgba(44, 255, 5, 0.1);
+          transform: translateX(5px);
+        }
+
+        &:last-of-type {
+          &:hover {
+            background: vars.$dark-charcoal-soft;
+            transform: scale(1.02);
+          }
+        }
+      }
+    }
+  }
+}

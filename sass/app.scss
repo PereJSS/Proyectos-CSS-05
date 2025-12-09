@@ -1,0 +1,10 @@
+@forward "./abstracts/abstracts";
+@forward "./vendors/vendors";
+@forward "./base/base";
+@forward "./components/components";
+@forward "./layout/layout";
+@forward "./pages/pages";
+@forward "./themes/themes";
+@forward "settings";
+@use 'pages/contacto-page';
+@use 'components/forms';

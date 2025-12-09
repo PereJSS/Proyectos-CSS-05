@@ -1,0 +1,210 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: relative;
+  background-color: vars.$purple-soft;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-left: -16px;
+  margin-right: -16px;
+  border-radius: 0 0 10px 10px;
+  margin-bottom: 1.5rem;
+
+  figure{
+    width: 180px;
+    img{
+      width: 180px;
+    }
+  }
+
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    background: none;
+    border: none;
+
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 24px;
+    justify-content: space-between;
+
+    span {
+      width: 100%;
+      height: 3px;
+      background-color: vars.$green-bg;
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    &.active {
+      span:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+
+      }
+      span:nth-child(2) {
+        opacity: 0;
+      }
+      span:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+
+      }
+    }
+
+
+    @media (min-width: 769px) {
+      display: none;
+    }
+  }
+
+  nav{
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: vars.$dark-charcoal-soft;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+
+    &.active {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+
+    }
+
+    ul{
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      list-style: none;
+      padding: 1rem 0;
+
+      li{
+        a{
+          display: block;
+          text-decoration:none;
+          font-family: vars.$tittle-font;
+          color: vars.$body-font-color;
+          font-weight: 500;
+          font-size: 1rem;
+          padding: 1rem 2rem;
+          border-bottom: 1px solid #f0f0f0;
+
+          &:hover{
+            background-color: #f8f9fa;
+            color: black;
+            text-decoration: underline;
+            text-decoration-color: vars.$purple-soft;
+            text-underline-offset: 4px;
+            text-decoration-thickness: 2px;
+            transition: all 0.3s ease-in-out;
+          }
+        }
+      }
+    }
+
+
+    @media (min-width: 769px) {
+      position: static;
+      width: auto;
+      background-color: transparent;
+      box-shadow: none;
+      transform: none;
+      opacity: 1;
+      visibility: visible;
+      transition: none;
+
+      ul {
+        flex-direction: row;
+        gap: 2rem;
+        padding: 0;
+
+        li {
+          a {
+            display: inline;
+            padding: 0;
+            border-bottom: none;
+
+            &:hover {
+              background-color: transparent;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+@include mixins.breakpoint(tablet) {
+  .main-header {
+    padding: 1.5rem 3rem;
+    margin-bottom: 4rem;
+    margin-left: -32px;
+    margin-right: -32px;
+
+    figure{
+      width: 200px;
+      img{
+        width: 200px;
+      }
+
+      h1{
+        font-size: 2.5rem;
+
+      }
+
+    }
+  }
+}
+
+// Desktop breakpoint - Efectos técnicos avanzados
+@include mixins.breakpoint('desktop') {
+  .main-header {
+    padding: 2rem 4rem;
+    
+    .logo {
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+    
+    nav .nav-links {
+      a {
+        position: relative;
+        transition: color 0.3s ease;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -5px;
+          left: 0;
+          width: 0;
+          height: 2px;
+          background: vars.$green-bg;
+          transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        &:hover {
+          &::after {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}

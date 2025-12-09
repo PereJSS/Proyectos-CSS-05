@@ -1,0 +1,254 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+// Estilos principales para la página quienes somos
+.quienes-main {
+  min-height: 100vh;
+}
+
+.hero-quienes {
+  padding: 4rem 2rem 6rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+
+  h1 {
+    margin-bottom: 3rem;
+    font-family: vars.$tittle-font;
+    font-size: 2.5rem;
+    color: vars.$white-color;
+
+    span {
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background: vars.$purple-bg;
+        border-radius: 2px;
+      }
+    }
+  }
+
+  > p {
+    font-family: vars.$body-font;
+    color: vars.$body-font-color;
+    line-height: 1.7;
+    font-size: 1.2rem;
+    margin-bottom: 4rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .equipo-container {
+    margin-top: 4rem;
+  }
+
+  .miembro-equipo {
+    background: vars.$dark-charcoal-soft;
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid vars.$grey-bg;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(191, 0, 255, 0.2);
+    }
+
+    .perfil-info {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      text-align: left;
+
+      img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 3px solid vars.$purple-bg;
+        object-fit: cover;
+        transition: all 0.3s ease;
+
+        &:hover {
+          border-color: vars.$green-bg;
+          transform: scale(1.05);
+        }
+      }
+
+      .info-texto {
+        flex: 1;
+
+        h3 {
+          font-family: vars.$subtittle-font;
+          color: vars.$white-color;
+          font-size: 1.4rem;
+          margin-bottom: 0.5rem;
+        }
+
+        .cargo {
+          color: vars.$purple-soft;
+          font-weight: 600;
+          margin-bottom: 1rem;
+          font-size: 1rem;
+
+          &::before {
+            content: '🎯 ';
+            margin-right: 0.5rem;
+          }
+        }
+
+        .descripcion {
+          color: vars.$body-font-color;
+          line-height: 1.6;
+          font-size: 0.95rem;
+        }
+      }
+    }
+  }
+
+  // Eliminar el figure grid anterior
+  figure {
+    display: none;
+  }
+}
+
+// Responsive design
+@include mixins.breakpoint('tablet') {
+  .hero-quienes {
+    padding: 3rem 1.5rem 4rem;
+
+    .miembro-equipo {
+      padding: 2.5rem;
+
+      .perfil-info {
+        gap: 2.5rem;
+
+        img {
+          width: 140px;
+          height: 140px;
+        }
+
+        .info-texto {
+          h3 {
+            font-size: 1.6rem;
+          }
+
+          .cargo {
+            font-size: 1.1rem;
+          }
+
+          .descripcion {
+            font-size: 1rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+@include mixins.breakpoint('mobile') {
+  .hero-quienes {
+    padding: 2rem 1rem 3rem;
+
+    > p {
+      font-size: 1.1rem;
+    }
+
+    .miembro-equipo {
+      padding: 1.5rem;
+
+      .perfil-info {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+
+        img {
+          width: 100px;
+          height: 100px;
+        }
+
+        .info-texto {
+          h3 {
+            font-size: 1.3rem;
+          }
+
+          .cargo {
+            font-size: 1rem;
+          }
+
+          .descripcion {
+            font-size: 0.9rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Desktop breakpoint - Layout avanzado
+@include mixins.breakpoint('desktop') {
+  .quienes-main {
+    min-height: 90vh;
+  }
+
+  .hero-quienes {
+    padding: 6rem 4rem 8rem;
+
+    > p {
+      font-size: 1.3rem;
+      max-width: 900px;
+    }
+
+    .miembro-equipo {
+      padding: 3rem;
+      max-width: 800px;
+      margin: 0 auto 3rem auto;
+
+      &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(191, 0, 255, 0.3);
+      }
+
+      .perfil-info {
+        gap: 3rem;
+
+        img {
+          width: 180px;
+          height: 180px;
+          border-width: 4px;
+
+          &:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(44, 255, 5, 0.4);
+          }
+        }
+
+        .info-texto {
+          h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+          }
+
+          .cargo {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+          }
+
+          .descripcion {
+            font-size: 1.1rem;
+            line-height: 1.7;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+
+  .btn-secondary {
+    @include mixins.btn-secondary;
+
+
+  }
+
+.form-btn {
+    @include mixins.btn-primary;
+    margin-top: 1rem;
+  }

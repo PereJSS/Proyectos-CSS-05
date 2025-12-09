@@ -1,0 +1,181 @@
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mixins;
+
+.login-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 4rem 0;
+  min-height: 70vh;
+
+  h1 {
+    margin-bottom: 2rem;
+  }
+
+  form {
+    width: 100%;
+    max-width: 400px;
+    text-align: left;
+    margin-top: 2rem;
+
+    .form-group {
+      width: 100%;
+    }
+
+    button {
+      display: block;
+      margin: 2rem auto 0;
+    }
+  }
+}
+
+
+@include mixins.breakpoint('tablet') {
+  .login-main {
+    margin: 3rem 2rem;
+    padding: 2rem;
+
+    section {
+      max-width: 500px;
+
+      h1 {
+        margin-bottom: 3rem;
+      }
+    }
+
+    form {
+      max-width: 400px;
+      padding: 2rem;
+      background: vars.$dark-charcoal-soft;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      border: 1px solid vars.$grey-bg;
+      margin-top: 1rem;
+
+      .form-group {
+        margin-bottom: 2rem;
+        text-align: left;
+
+        label {
+          display: block;
+          margin-bottom: 0.8rem;
+          color: vars.$purple-soft;
+        }
+
+        input {
+          width: 100%;
+          padding: 1rem;
+          border-radius: 8px;
+          transition: all 0.3s ease;
+
+          &:focus {
+            box-shadow: 0 0 0 3px rgba(191, 0, 255, 0.2);
+            outline: none;
+          }
+
+          &::placeholder {
+            opacity: 0.7;
+          }
+        }
+      }
+
+      .form-btn {
+        margin-top: 2rem;
+        padding: 1rem 2rem;
+        width: auto;
+        min-width: 180px;
+      }
+    }
+  }
+}
+
+// Desktop breakpoint - Layout avanzado
+@include mixins.breakpoint('desktop') {
+  .login-main {
+    margin: 8rem 4rem;
+    padding: 4rem;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    min-height: 80vh;
+
+    section {
+      max-width: 600px;
+
+      h1 {
+        font-size: 3.5rem;
+        margin-bottom: 4rem;
+        background: linear-gradient(135deg, vars.$white-color, vars.$purple-soft);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-align: center;
+      }
+    }
+
+    form {
+      max-width: 500px;
+      padding: 4rem;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, vars.$dark-charcoal-soft, rgba(44, 44, 44, 0.95));
+      border: 2px solid transparent;
+      background-clip: padding-box;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(139, 69, 255, 0.2), transparent);
+        transition: left 0.8s ease;
+      }
+
+      &:hover {
+        border-color: vars.$purple-bg;
+
+        &::before {
+          left: 100%;
+        }
+      }
+
+      .form-group {
+        position: relative;
+        z-index: 2;
+        margin-bottom: 2.5rem;
+
+        label {
+          font-size: 1.1rem;
+          margin-bottom: 1rem;
+        }
+
+        input {
+          font-size: 1.1rem;
+          padding: 1.2rem 1.5rem;
+
+          &:focus {
+            transform: scale(1.02);
+            box-shadow: 0 0 25px rgba(139, 69, 255, 0.6);
+          }
+        }
+      }
+
+      .form-btn {
+        position: relative;
+        z-index: 2;
+        font-size: 1.2rem;
+        padding: 1.2rem 2.5rem;
+        min-width: 200px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover {
+          transform: translateY(-3px) scale(1.05);
+          box-shadow: 0 15px 35px rgba(139, 69, 255, 0.4);
+        }
+      }
+    }
+  }
+}

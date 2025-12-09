@@ -1,0 +1,69 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+input, textarea {
+background-color: vars.$dark-charcoal-soft;
+border: 1px solid vars.$grey-bg;
+padding: 0.75rem 1rem;
+border-radius: 6px;
+color: vars.$body-font-color;
+font-family: vars.$body-font;
+transition: 0.2s ease;
+
+
+&:focus {
+border-color: vars.$purple-bg;
+outline: none;
+box-shadow: 0 0 8px rgba(191, 0, 255, 0.4);
+}
+}
+
+
+form {
+  border-radius: 8px;
+  padding: 2rem;
+  border: 2px solid vars.$grey-bg;
+}
+
+// Desktop breakpoint - Efectos avanzados
+@include mixins.breakpoint('desktop') {
+  input, textarea {
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:focus {
+      transform: scale(1.02);
+      box-shadow: 0 0 20px rgba(191, 0, 255, 0.6);
+      border-color: vars.$green-bg;
+    }
+
+    &:hover:not(:focus) {
+      border-color: rgba(191, 0, 255, 0.7);
+      box-shadow: 0 0 10px rgba(191, 0, 255, 0.3);
+    }
+  }
+
+  form {
+    padding: 3rem;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, vars.$dark-charcoal-soft, rgba(44, 44, 44, 0.95));
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(191, 0, 255, 0.1), transparent);
+      transition: left 0.6s ease;
+    }
+
+    &:hover::before {
+      left: 100%;
+    }
+  }
+}

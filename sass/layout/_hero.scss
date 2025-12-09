@@ -1,0 +1,415 @@
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mixins;
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: vars.$purple-bg;
+    margin: 2rem 0 4rem 0;
+  }
+
+  h1 {
+    position: absolute;
+    z-index: 10;
+    margin-bottom: 0;
+    color: vars.$white-color;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    top: 20%;
+  }
+
+  figure {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+
+    img {
+      max-width: 370px;
+      width: 100%;
+    }
+  }
+}
+
+
+.hero-quienes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 4rem;
+
+  h1 {
+    font-family: vars.$tittle-font;
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: vars.$white-color;
+    letter-spacing: 0.5px;
+    margin-bottom: 1.5rem;
+  }
+
+ figcaption {
+    font-family: vars.$body-font;
+    font-size: 1rem;
+    color: vars.$white-color;
+    margin-bottom: 2rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+    text-decoration-color: vars.$purple-bg;
+  }
+  img{
+    margin-top: 3rem;
+    border-radius: 160px;
+    max-width: 322px;
+    margin-bottom: 2rem;
+    border-image: url(../img/cpu.svg);
+    border-image-slice: 30;
+    border-width: 20px;
+    border-style:double;
+    border-image-outset: 0;
+    border-image-repeat: stretch;
+
+
+
+  }
+
+
+}
+
+.hero-cursos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 4rem;
+  position: relative;
+
+  &::after {
+    content: '';
+    display: block;
+    background-image: url(../img/magnet.svg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center ;
+    position: absolute;
+    top: 100%;
+    width: 40px;
+    height: 40px;
+    margin: 1rem auto 0;
+    opacity: 0.6;
+  }
+
+  h1{
+    margin-bottom: 2rem;
+  }
+
+
+
+
+}
+
+.cursos-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2rem;
+  margin-bottom: 4rem;
+
+  article {
+    width: 100%;
+    max-width: 600px;
+    padding: 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    &:hover {
+      transform: translateY(-5px);
+      transition: transform 0.3s ease;
+    }
+
+    ul{
+      li{
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+      }
+    }
+
+  }
+
+
+
+
+}
+
+.blog-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 4rem 0;
+  padding: 0 1rem;
+
+  h1 {
+    margin-bottom: 2rem;
+  }
+}
+
+.blog-posts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2rem;
+  margin-bottom: 4rem;
+  padding: 0 1rem;
+
+  h2{
+    margin-bottom: 2rem;
+    position: relative;
+
+    &::after {
+      content: '';
+      display: block;
+      background-image: url(../img/magnet.svg);
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 40px;
+      margin: 1rem auto 0;
+      opacity: 0.6;
+    }
+  }
+
+  article {
+    width: 100%;
+    max-width: 700px;
+    padding: 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    box-sizing: border-box;
+
+    &:hover {
+      transform: translateY(-5px);
+      transition: transform 0.3s ease;
+    }
+
+    figure {
+      margin: 1rem 0;
+
+      img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+    }
+
+    ul{
+      li{
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+      }
+  }
+}
+}
+
+
+@include mixins.breakpoint('tablet') {
+  .hero {
+    h1 {
+      font-size: 2.5rem;
+      box-shadow: 0 16px 64px 0 rgba(44, 120, 255, 0.45);
+      top: 230px;
+      border-radius: 10px;
+      padding: 0.5rem 1rem;
+    }
+
+    figure {
+      img {
+        max-width: 460px;
+      }
+    }
+  }
+
+  .hero-quienes {
+    h1 {
+      font-size: 2.8rem;
+    }
+
+    img {
+      max-width: 460px;
+    }
+  }
+
+  .hero-cursos {
+    h1 {
+      font-size: 2.8rem;
+      top: 10px;
+    }
+  }
+}
+
+// Desktop breakpoint - Efectos técnicos avanzados
+@include mixins.breakpoint('desktop') {
+  body .hero {
+    padding: 8rem 6rem;
+
+    h1 {
+      font-size: 4rem;
+      top: 15%;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+    }
+
+    figure {
+      margin: 4rem auto;
+      max-width: 600px;
+
+      img {
+        width: auto !important;
+        max-width: 520px !important;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover {
+          transform: scale(1.05);
+        }
+      }
+    }
+
+    &::after {
+      margin: 3rem 0 6rem 0;
+      height: 3px;
+    }
+  }
+
+  .hero-quienes {
+    padding: 6rem 4rem;
+    margin-bottom: 6rem;
+  }
+
+  .hero-cursos {
+    h1 {
+      font-size: 3.2rem;
+      top: 5px;
+    }
+
+    &::after {
+      width: 60px;
+      height: 60px;
+      margin: 1.5rem auto 0;
+    }
+  }
+
+  .cursos-list {
+    gap: 4rem;
+    margin-bottom: 6rem;
+
+    article {
+      max-width: 800px;
+      padding: 2rem;
+
+      figure {
+        margin: 2rem 0;
+
+        img {
+          width: 100% !important;
+          max-width: 100% !important;
+          height: auto !important;
+          border-radius: 12px;
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+          &:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+          }
+        }
+      }
+
+      h2 {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      p {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+      }
+    }
+  }
+
+  .blog-posts {
+    gap: 5rem;
+    margin-bottom: 8rem;
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 4rem;
+
+      &::after {
+        width: 60px;
+        height: 60px;
+        margin: 1.5rem auto 0;
+      }
+    }
+
+    article {
+      max-width: 900px;
+      padding: 3rem;
+
+      h3 {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+      }
+
+      figure {
+        margin: 2rem 0 3rem;
+
+        img {
+          width: 100% !important;
+          max-width: 600px !important;
+          height: auto !important;
+          border-radius: 12px;
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+          &:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+          }
+        }
+      }
+
+      p {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+      }
+    }
+  }
+}
